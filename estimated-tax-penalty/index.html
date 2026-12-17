@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimated Tax Calculator 2026: 90% / 110% safe harbor and underpayment penalty | Vaultline Digital</title>
+<meta name="description" content="Free 2026 estimated tax calculator: the 90% current-year test, the 100% / 110% prior-year safe harbor, the four 2026 due dates (Apr 15, Jun 15, Sep 15, Jan 15 2027), the $1,000 penalty floor, and the required quarterly installment after withholding.">
+<link rel="canonical" href="https://scrapertweeter3-prog.github.io/vaultline-calc/estimated-tax-penalty/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://scrapertweeter3-prog.github.io/vaultline-calc/estimated-tax-penalty/#app","name":"2026 estimated tax and safe harbor calculator","url":"https://scrapertweeter3-prog.github.io/vaultline-calc/estimated-tax-penalty/","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vaultline Digital calculators","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/"},{"@type":"ListItem","position":2,"name":"2026 estimated tax and safe harbor","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/estimated-tax-penalty/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 2026 safe-harbor rule for estimated tax?","acceptedAnswer":{"@type":"Answer","text":"Pay the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% of 2025 tax when 2025 AGI is over $150,000, or $75,000 married filing separately). Farmers and fishermen use 66 2/3% of 2026 tax. Meeting either number avoids the underpayment penalty even if you owe more in April."}},{"@type":"Question","name":"When are the 2026 estimated tax due dates?","acceptedAnswer":{"@type":"Answer","text":"April 15 2026, June 15 2026, September 15 2026 and January 15 2027. Each payment is 25% of the required annual payment under the regular installment method, or the Schedule AI line 27 amount if you use the annualized income method."}},{"@type":"Question","name":"When is there no underpayment penalty?","acceptedAnswer":{"@type":"Answer","text":"No penalty when the tax shown on your 2026 return minus federal income tax withheld is under $1,000, or when withholding alone covers the required annual payment."}},{"@type":"Question","name":"How is the Form 2210 penalty actually calculated?","acceptedAnswer":{"@type":"Answer","text":"For each installment, the underpayment times the days late times the quarterly underpayment rate divided by 365. The 2026 rates are 6% for Q2 (Apr-Jun), 7% for Q3 and Q4, and 8% for Q1 2027, applied from each due date to the earlier of the payment date or April 15 2027."}}]}]}</script>
+<style>
+  :root{--ink:#14232b;--muted:#5a6b73;--line:#d6e0e4;--bg:#f6f8f9;--card:#fff;--accent:#1f4e5f;--accent2:#0f8a7c;--warn:#8a4b0f;--warnbg:#fdf3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--accent);color:#fff;padding:28px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  header p{margin:0;color:#cfe3e8;font-size:15px}
+  main{padding:26px 0 60px}
+  h2{font-size:20px;margin:34px 0 4px}
+  h2:first-child{margin-top:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.out{grid-template-columns:1fr}}
+  .kpi{background:#eef4f6;border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;letter-spacing:.2px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.bad b{color:var(--warn)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .cta{margin-top:14px;background:#eef7f5;border:1px solid #bfe0d9;border-radius:8px;padding:12px 14px;font-size:14px}
+  .cta a{color:var(--accent);font-weight:600}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 40px}
+  .subnav{font-size:13px;margin:10px 0 0}
+  .subnav a{color:#1f4e5f}
+  .pill{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:5px;padding:2px 7px;font-size:12px;margin-left:6px}
+</style>
+<style>
+  .qa{margin:10px 0;border-top:1px solid var(--line);padding-top:10px}
+  .qa summary{cursor:pointer;font-weight:600;font-size:15px}
+  .qa p{font-size:14px;color:#2a3a42}
+  .hint{font-size:14px;margin:8px 0}
+  .subnav{font-size:13px;margin-top:6px}
+  .subnav a{color:#cfe3e8}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>2026 estimated tax and safe harbor</h1>
+  <p>Free browser calculator. Numbers update as you type. Nothing leaves your browser. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" style="color:#cfe3e8">All free calculators</a></p>
+  <p class="subnav"><a href="../solar-payback/" style="color:#cfe3e8">Home solar payback</a> &middot; <a href="../ev-cost-per-mile/" style="color:#cfe3e8">EV cost per mile vs gas</a> &middot; <a href="../rental-deal-analyzer/" style="color:#cfe3e8">Rental property deal analyzer</a> &middot; <a href="../schedule-1a-deductions/" style="color:#cfe3e8">2026 Schedule 1-A additional deductions</a> &middot; <a href="../qbi-deduction/" style="color:#cfe3e8">2026 QBI deduction (Section 199A)</a> &middot; <a href="../take-home-pay/" style="color:#cfe3e8">2026 take-home pay</a></p>
+</div></header>
+<main class="wrap">
+<h2>2026 estimated tax and safe harbor <span class="pill">90% / 110% rule, $1,000 floor</span></h2>
+  <p class="sub">What you owe quarterly if nobody withholds, and the safe-harbor number that avoids the Form 2210 underpayment penalty. Mirrors the paid workbook's 1040-ES worksheet exactly.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Filing status</label>
+        <select id="x_status" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)">
+          <option value="Single">Single</option><option value="MFJ">Married filing jointly</option>
+          <option value="HoH">Head of household</option><option value="MFS">Married filing separately</option>
+        </select></div>
+      <div><label>2025 AGI (Form 1040 line 11) ($)</label><input id="x_agi2025" type="number" value="95000" min="0"></div>
+      <div><label>2025 total tax (Form 1040 line 24) ($)</label><input id="x_tax2025" type="number" value="14000" min="0"></div>
+      <div><label>2026 wages (W-2 box 1) ($)</label><input id="x_wages" type="number" value="95000" min="0"></div>
+      <div><label>2026 federal income tax withheld (W-2 box 2) ($)</label><input id="x_withheld" type="number" value="13000" min="0"></div>
+      <div><label>2026 net self-employment profit (Schedule C) ($)</label><input id="x_se" type="number" value="0" min="0"></div>
+      <div><label>Other taxable income (interest, dividends, rents) ($)</label><input id="x_other" type="number" value="0" min="0"></div>
+      <div><label>Nonrefundable tax credits (estimate) ($)</label><input id="x_credits" type="number" value="0" min="0"></div>
+      <div><label>Farmer or fisherman (66 2/3% test)</label>
+        <select id="x_farmer" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)">
+          <option value="no">No</option><option value="yes">Yes</option>
+        </select></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_x_total">$0</b><span>Total 2026 tax (income + SE + Medicare)</span></div>
+      <div class="kpi"><b id="o_x_h90">$0</b><span>90% of 2026 tax (current-year test)</span></div>
+      <div class="kpi"><b id="o_x_prior">$0</b><span>Prior-year requirement (100% or 110%)</span></div>
+      <div class="kpi"><b id="o_x_req">$0</b><span>Required annual payment (smaller)</span></div>
+      <div class="kpi"><b id="o_x_inst">$0</b><span>Each quarterly installment</span></div>
+      <div class="kpi"><b id="o_x_due">$0</b><span>Still due after withholding</span></div>
+    </div>
+    <p class="note" id="o_x_status">-</p>
+    <p class="note">2026 due dates: April 15, June 15, September 15 2026 and January 15 2027. Safe harbor is the smaller of 90% of 2026 tax (66 2/3% for farmers and fishermen) or 100% of 2025 tax, and 110% of 2025 tax when 2025 AGI is over $150,000 ($75,000 MFS). No penalty when tax after withholding is under $1,000. Educational estimate, not tax advice.</p>
+    <div class="cta">Want the Form 2210 penalty by day count (6% Q2, 7% Q3-Q4, 8% Q1 2027) and the Schedule AI annualized method? <a href="https://payhip.com/b/8EC2x" target="_blank" rel="noopener">2026 Estimated Tax &amp; Underpayment Penalty Calculator, $12</a> &middot; or all four tax workbooks in one download: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">2026 Tax Pack Bundle, $29</a></div>
+  </div>
+
+  <h2>How to read the numbers</h2>
+  <p class="sub">Same math as the paid workbook's main sheet, run in your browser.</p>
+  <div class="card">
+  <details class="qa"><summary>What is the 2026 safe-harbor rule for estimated tax?</summary><p>Pay the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% of 2025 tax when 2025 AGI is over $150,000, or $75,000 married filing separately). Farmers and fishermen use 66 2/3% of 2026 tax. Meeting either number avoids the underpayment penalty even if you owe more in April.</p></details>
+  <details class="qa"><summary>When are the 2026 estimated tax due dates?</summary><p>April 15 2026, June 15 2026, September 15 2026 and January 15 2027. Each payment is 25% of the required annual payment under the regular installment method, or the Schedule AI line 27 amount if you use the annualized income method.</p></details>
+  <details class="qa"><summary>When is there no underpayment penalty?</summary><p>No penalty when the tax shown on your 2026 return minus federal income tax withheld is under $1,000, or when withholding alone covers the required annual payment.</p></details>
+  <details class="qa"><summary>How is the Form 2210 penalty actually calculated?</summary><p>For each installment, the underpayment times the days late times the quarterly underpayment rate divided by 365. The 2026 rates are 6% for Q2 (Apr-Jun), 7% for Q3 and Q4, and 8% for Q1 2027, applied from each due date to the earlier of the payment date or April 15 2027.</p></details>
+  </div>
+
+  <h2>Want the full workbook?</h2>
+  <div class="card">
+    <p class="hint">Full 4-sheet workbook: 1040-ES worksheet, Form 2210 penalty by day count, Schedule AI annualized method and the 2026 rates with sources. <a href="https://payhip.com/b/8EC2x" target="_blank" rel="noopener">2026 Estimated Tax & Underpayment Penalty Calculator, $12</a>.
+    On sale 20% off through Dec 31 2026 ($9.60).</p>
+    <p class="hint">Or the 2026 Tax Pack Bundle, all four tax workbooks in one ZIP: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">$29</a>, code TAXSEASON15 takes 15% off ($24.65).</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Vaultline Digital builds spreadsheet calculators for home and small-investor decisions. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" target="_blank" rel="noopener">Free calculators</a> &middot; <a href="https://payhip.com/VaultlineDigital" target="_blank" rel="noopener">Browse the store</a>. Figures are estimates at the inputs you enter, not financial or tax advice.</p>
+</footer>
+<script src="../calc-core.js"></script>
+<script>
+(function(){
+  var C = window.VaultCalc;
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id, d){var v=parseFloat($(id).value); return isFinite(v)?v:d};
+  var money = function(x){return (x<0?'-$':'$') + Math.abs(Math.round(x)).toLocaleString('en-US')};
+  var pct = function(x){return isFinite(x)?x.toFixed(1)+'%':'n/a'};
+  function estcalc(){
+    var r = C.estTax({
+      status:$('x_status').value, agi2025:num('x_agi2025',0), tax2025:num('x_tax2025',0),
+      wages:num('x_wages',0), withheld:num('x_withheld',0), se:num('x_se',0),
+      other:num('x_other',0), credits:num('x_credits',0), farmer:$('x_farmer').value
+    });
+    $('o_x_total').textContent=money(r.totalTax);
+    $('o_x_h90').textContent=money(r.h90);
+    $('o_x_prior').textContent=money(r.prior);
+    $('o_x_req').textContent=money(r.req);
+    $('o_x_inst').textContent=money(r.inst);
+    $('o_x_due').textContent=money(r.dueAfterWh);
+    $('o_x_status').textContent = r.status==="no-penalty-under-1000"
+      ? "No penalty: tax after withholding is under $1,000."
+      : (r.status==="safe-harbor-met"
+        ? "Safe harbor met: withholding already covers the required annual payment."
+        : "Payments needed: withholding is short of the required annual payment.");
+  }
+  ['x_agi2025','x_tax2025','x_wages','x_withheld','x_se','x_other','x_credits'].forEach(function(id){$(id).addEventListener('input',estcalc)});
+  $('x_status').addEventListener('change',estcalc);
+  $('x_farmer').addEventListener('change',estcalc);
+  estcalc();
+})();
+</script>
+</body>
+</html>
