@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Take-Home Pay Calculator (new federal brackets) | Vaultline Digital</title>
+<meta name="description" content="Free 2026 take-home pay calculator using the 2026 federal brackets (Rev. Proc. 2025-32), $16,100 single / $32,200 MFJ standard deduction, $184,500 Social Security wage base, the 0.9% additional Medicare tax and the $2,200 child tax credit.">
+<link rel="canonical" href="https://scrapertweeter3-prog.github.io/vaultline-calc/take-home-pay/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://scrapertweeter3-prog.github.io/vaultline-calc/take-home-pay/#app","name":"2026 take-home pay calculator","url":"https://scrapertweeter3-prog.github.io/vaultline-calc/take-home-pay/","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vaultline Digital calculators","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/"},{"@type":"ListItem","position":2,"name":"2026 take-home pay","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/take-home-pay/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which 2026 numbers are built in?","acceptedAnswer":{"@type":"Answer","text":"The 2026 federal brackets and standard deduction from Rev. Proc. 2025-32, the $184,500 Social Security wage base, the 0.9% additional Medicare tax above $200,000 single / $250,000 MFJ and a $2,200 child tax credit per qualifying child under 17."}},{"@type":"Question","name":"How is self-employment income handled?","acceptedAnswer":{"@type":"Answer","text":"92.35% of net SE profit is the base, with 12.4% Social Security only up to the remaining wage base after W-2 wages, 2.9% Medicare, the additional Medicare tax where applicable, and half of the SE payroll tax deducted above the line."}},{"@type":"Question","name":"Does the state tax number matter?","acceptedAnswer":{"@type":"Answer","text":"It is a flat approximation of your state income tax on AGI. Set it to your state's actual rate for a realistic per-paycheck figure; the federal lines themselves are exact."}}]}]}</script>
+<style>
+  :root{--ink:#14232b;--muted:#5a6b73;--line:#d6e0e4;--bg:#f6f8f9;--card:#fff;--accent:#1f4e5f;--accent2:#0f8a7c;--warn:#8a4b0f;--warnbg:#fdf3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--accent);color:#fff;padding:28px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  header p{margin:0;color:#cfe3e8;font-size:15px}
+  main{padding:26px 0 60px}
+  h2{font-size:20px;margin:34px 0 4px}
+  h2:first-child{margin-top:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.out{grid-template-columns:1fr}}
+  .kpi{background:#eef4f6;border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;letter-spacing:.2px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.bad b{color:var(--warn)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .cta{margin-top:14px;background:#eef7f5;border:1px solid #bfe0d9;border-radius:8px;padding:12px 14px;font-size:14px}
+  .cta a{color:var(--accent);font-weight:600}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 40px}
+  .pill{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:5px;padding:2px 7px;font-size:12px;margin-left:6px}
+</style>
+<style>
+  .qa{margin:10px 0;border-top:1px solid var(--line);padding-top:10px}
+  .qa summary{cursor:pointer;font-weight:600;font-size:15px}
+  .qa p{font-size:14px;color:#2a3a42}
+  .hint{font-size:14px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>2026 take-home pay</h1>
+  <p>Free browser calculator. Numbers update as you type. Nothing leaves your browser. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" style="color:#cfe3e8">All free calculators</a></p>
+</div></header>
+<main class="wrap">
+<h2>2026 take-home pay <span class="pill">new brackets + $2,200 CTC</span></h2>
+  <p class="sub">2026 federal brackets (Rev. Proc. 2025-32), the $184,500 Social Security wage base, and the 0.9% additional Medicare tax. Mirrors the paid workbook's main sheet exactly.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Filing status</label>
+        <select id="t_status" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)">
+          <option value="Single">Single</option><option value="MFJ">Married filing jointly</option>
+          <option value="HoH">Head of household</option><option value="MFS">Married filing separately</option>
+        </select></div>
+      <div><label>Gross wages (W-2, before deferrals) ($)</label><input id="t_wages" type="number" value="85000" min="0"></div>
+      <div><label>401(k) / 403(b) deferral ($)</label><input id="t_401k" type="number" value="8000" min="0"></div>
+      <div><label>HSA contribution ($)</label><input id="t_hsa" type="number" value="0" min="0"></div>
+      <div><label>Net self-employment profit ($)</label><input id="t_se" type="number" value="0" min="0"></div>
+      <div><label>Other taxable income ($)</label><input id="t_other" type="number" value="1500" min="0"></div>
+      <div><label>Itemized deductions (0 = take standard) ($)</label><input id="t_item" type="number" value="0" min="0"></div>
+      <div><label>State income tax rate (%)</label><input id="t_state" type="number" value="4" step="0.01" min="0"></div>
+      <div><label>Qualifying children under 17</label><input id="t_kids" type="number" value="0" min="0" step="1"></div>
+      <div><label>Pay periods per year (26 biweekly / 24 / 12)</label><input id="t_per" type="number" value="26" min="1"></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_t_fed">$0</b><span>Federal income tax after credits</span></div>
+      <div class="kpi"><b id="o_t_fica">$0</b><span>Social Security + Medicare</span></div>
+      <div class="kpi"><b id="o_t_total">$0</b><span>Total tax (fed + FICA + SE + state)</span></div>
+      <div class="kpi"><b id="o_t_rate">0%</b><span>Effective federal rate on AGI</span></div>
+      <div class="kpi"><b id="o_t_year">$0</b><span>Take-home per year</span></div>
+      <div class="kpi"><b id="o_t_check">$0</b><span>Take-home per paycheck</span></div>
+    </div>
+    <p class="note">Federal brackets, standard deduction and Child Tax Credit are the 2026 figures (Rev. Proc. 2025-32). State tax is a flat approximation of AGI. Educational estimate, not tax advice.</p>
+    <div class="cta">Want every line broken out (per-paycheck table, CTC and ACTC, SE tax, 2026 limits)? <a href="https://payhip.com/b/g5Ysl" target="_blank" rel="noopener">2026 Federal Tax &amp; Take-Home Pay Calculator, $12</a> &middot; new-deduction packs: <a href="https://payhip.com/b/6T1Ms" target="_blank" rel="noopener">Schedule 1-A</a> &middot; <a href="https://payhip.com/b/ovi76" target="_blank" rel="noopener">QBI 199A</a> &middot; <a href="https://payhip.com/b/8EC2x" target="_blank" rel="noopener">estimated tax</a> &middot; all four in one download: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">2026 Tax Pack Bundle, $29</a> &middot; code <b>TAXSEASON15</b> takes 15% off at checkout ($24.65)</div>
+  </div>
+
+  <h2>How to read the numbers</h2>
+  <p class="sub">Same math as the paid workbook's main sheet, run in your browser.</p>
+  <div class="card">
+  <details class="qa"><summary>Which 2026 numbers are built in?</summary><p>The 2026 federal brackets and standard deduction from Rev. Proc. 2025-32, the $184,500 Social Security wage base, the 0.9% additional Medicare tax above $200,000 single / $250,000 MFJ and a $2,200 child tax credit per qualifying child under 17.</p></details>
+  <details class="qa"><summary>How is self-employment income handled?</summary><p>92.35% of net SE profit is the base, with 12.4% Social Security only up to the remaining wage base after W-2 wages, 2.9% Medicare, the additional Medicare tax where applicable, and half of the SE payroll tax deducted above the line.</p></details>
+  <details class="qa"><summary>Does the state tax number matter?</summary><p>It is a flat approximation of your state income tax on AGI. Set it to your state's actual rate for a realistic per-paycheck figure; the federal lines themselves are exact.</p></details>
+  </div>
+
+  <h2>Want the full workbook?</h2>
+  <div class="card">
+    <p class="hint">Every line broken out: per-paycheck table, CTC and ACTC, SE tax, 2026 limits. <a href="https://payhip.com/b/g5Ysl" target="_blank" rel="noopener">2026 Federal Tax & Take-Home Pay Calculator, $12</a>.
+    On sale 20% off through Dec 31 2026 ($9.60).</p>
+    <p class="hint">Or the 2026 Tax Pack Bundle, all four tax workbooks in one ZIP: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">$29</a>, code TAXSEASON15 takes 15% off ($24.65).</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Vaultline Digital builds spreadsheet calculators for home and small-investor decisions. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" target="_blank" rel="noopener">Free calculators</a> &middot; <a href="https://payhip.com/VaultlineDigital" target="_blank" rel="noopener">Browse the store</a>. Figures are estimates at the inputs you enter, not financial or tax advice.</p>
+</footer>
+<script src="../calc-core.js"></script>
+<script>
+(function(){
+  var C = window.VaultCalc;
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id, d){var v=parseFloat($(id).value); return isFinite(v)?v:d};
+  var money = function(x){return (x<0?'-$':'$') + Math.abs(Math.round(x)).toLocaleString('en-US')};
+  var pct = function(x){return isFinite(x)?x.toFixed(1)+'%':'n/a'};
+  function taxcalc(){
+    var r = C.takeHome({
+      status:$('t_status').value, wages:num('t_wages',85000), k401:num('t_401k',0),
+      hsa:num('t_hsa',0), se:num('t_se',0), other:num('t_other',0), item:num('t_item',0),
+      state:num('t_state',0)/100, kids:num('t_kids',0), per:num('t_per',26)
+    });
+    $('o_t_fed').textContent=money(r.fed);
+    $('o_t_fica').textContent=money(r.fica);
+    $('o_t_total').textContent=money(r.total);
+    $('o_t_rate').textContent = r.hasAgi ? pct(r.rate) : '0%';
+    $('o_t_year').textContent=money(r.year);
+    $('o_t_check').textContent = r.check!==null ? money(r.check) : 'n/a';
+  }
+  ['t_wages','t_401k','t_hsa','t_se','t_other','t_item','t_state','t_kids','t_per'].forEach(function(id){$(id).addEventListener('input',taxcalc)});
+  $('t_status').addEventListener('change',taxcalc);
+  taxcalc();
+})();
+</script>
+</body>
+</html>
