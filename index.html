@@ -138,6 +138,37 @@
     <div class="cta">Full 4-sheet workbook with property comparison and 30-year cashflow: <a href="https://payhip.com/b/yuw10" target="_blank" rel="noopener">Rental Property Deal Analyzer, $12</a></div>
   </div>
 
+  <h2>2026 take-home pay <span class="pill">new brackets + $2,200 CTC</span></h2>
+  <p class="sub">2026 federal brackets (Rev. Proc. 2025-32), the $184,500 Social Security wage base, and the 0.9% additional Medicare tax. Mirrors the paid workbook's main sheet exactly.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Filing status</label>
+        <select id="t_status" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)">
+          <option value="Single">Single</option><option value="MFJ">Married filing jointly</option>
+          <option value="HoH">Head of household</option><option value="MFS">Married filing separately</option>
+        </select></div>
+      <div><label>Gross wages (W-2, before deferrals) ($)</label><input id="t_wages" type="number" value="85000" min="0"></div>
+      <div><label>401(k) / 403(b) deferral ($)</label><input id="t_401k" type="number" value="8000" min="0"></div>
+      <div><label>HSA contribution ($)</label><input id="t_hsa" type="number" value="0" min="0"></div>
+      <div><label>Net self-employment profit ($)</label><input id="t_se" type="number" value="0" min="0"></div>
+      <div><label>Other taxable income ($)</label><input id="t_other" type="number" value="1500" min="0"></div>
+      <div><label>Itemized deductions (0 = take standard) ($)</label><input id="t_item" type="number" value="0" min="0"></div>
+      <div><label>State income tax rate (%)</label><input id="t_state" type="number" value="4" step="0.01" min="0"></div>
+      <div><label>Qualifying children under 17</label><input id="t_kids" type="number" value="0" min="0" step="1"></div>
+      <div><label>Pay periods per year (26 biweekly / 24 / 12)</label><input id="t_per" type="number" value="26" min="1"></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_t_fed">$0</b><span>Federal income tax after credits</span></div>
+      <div class="kpi"><b id="o_t_fica">$0</b><span>Social Security + Medicare</span></div>
+      <div class="kpi"><b id="o_t_total">$0</b><span>Total tax (fed + FICA + SE + state)</span></div>
+      <div class="kpi"><b id="o_t_rate">0%</b><span>Effective federal rate on AGI</span></div>
+      <div class="kpi"><b id="o_t_year">$0</b><span>Take-home per year</span></div>
+      <div class="kpi"><b id="o_t_check">$0</b><span>Take-home per paycheck</span></div>
+    </div>
+    <p class="note">Federal brackets, standard deduction and Child Tax Credit are the 2026 figures (Rev. Proc. 2025-32). State tax is a flat approximation of AGI. Educational estimate, not tax advice.</p>
+    <div class="cta">Want every line broken out (per-paycheck table, CTC and ACTC, SE tax, 2026 limits)? <a href="https://payhip.com/b/g5Ysl" target="_blank" rel="noopener">2026 Federal Tax &amp; Take-Home Pay Calculator, $12</a> &middot; new-deduction packs: <a href="https://payhip.com/b/6T1Ms" target="_blank" rel="noopener">Schedule 1-A</a> &middot; <a href="https://payhip.com/b/ovi76" target="_blank" rel="noopener">QBI 199A</a> &middot; <a href="https://payhip.com/b/8EC2x" target="_blank" rel="noopener">estimated tax</a></div>
+  </div>
+
 </main>
 <footer class="wrap">
   <p>Vaultline Digital builds spreadsheet calculators for home and small-investor decisions. <a href="https://payhip.com/VaultlineDigital" target="_blank" rel="noopener">Browse the store</a>. Figures are estimates at the inputs you enter, not financial or tax advice.</p>
@@ -221,7 +252,63 @@
   ['s_bill','s_kw','s_cpw','s_fed','s_state','s_esc','s_deg','s_life'].forEach(function(id){$(id).addEventListener('input',solar)});
   ['e_price','e_inc','e_eff','e_hr','e_hl','e_equip','e_hp','e_pr','e_gp','e_mpg','e_gasp','e_miles','e_hold','e_evr','e_gr','e_ins','e_reg','e_maint'].forEach(function(id){$(id).addEventListener('input',ev)});
   ['r_price','r_dp','r_close','r_rehab','r_rate','r_term','r_rent','r_vac','r_tax','r_ins','r_maint','r_mgmt','r_hold','r_rg','r_ap','r_sc'].forEach(function(id){$(id).addEventListener('input',rental)});
-  solar(); ev(); rental();
+
+  function taxcalc(){
+    var st=$('t_status').value;
+    var wages=num('t_wages',85000), k401=num('t_401k',0), hsa=num('t_hsa',0),
+        se=num('t_se',0), other=num('t_other',0), item=num('t_item',0),
+        stater=num('t_state',0)/100, kids=num('t_kids',0), per=num('t_per',26);
+    var BR={Single:[12400,50400,105700,201775,256225,640600],
+            MFJ:[24800,100800,211400,403550,512450,768700],
+            HoH:[17700,67450,105700,201750,256200,640600],
+            MFS:[12400,50400,105700,201775,256225,384350]};
+    var RATES=[0.10,0.12,0.22,0.24,0.32,0.35,0.37];
+    var STD={Single:16100,MFJ:32200,HoH:24150,MFS:16100};
+    var threshAdd={Single:200000,MFJ:250000,HoH:200000,MFS:125000};
+    var b=BR[st];
+    var ti=0;
+    var std=STD[st], ded=Math.max(std,item);
+    var ne=se*0.9235;
+    var seSS=0.124*Math.min(ne,Math.max(0,184500-Math.min(wages,184500)));
+    var seMed=0.029*ne;
+    var addThr=threshAdd[st];
+    var addAll=Math.max(0,wages+ne-addThr);
+    var addW=Math.max(0,wages-addThr);
+    var addSE=Math.max(0,addAll-addW);
+    var seTot=seSS+seMed+addSE;
+    var halfSE=(seSS+seMed)/2;
+    var agi=wages-k401-hsa+other+se-halfSE;
+    ti=Math.max(0,agi-ded);
+    var tax=0, prev=0;
+    for(var i=0;i<7;i++){
+      var inc=RATES[i]-(i?RATES[i-1]:0);
+      tax+=inc*Math.max(ti-prev,0);
+      if(i<6) prev=b[i];
+    }
+    tax=Math.max(tax,0);
+    var ctcAllowed=kids*2200;
+    var ctcThr=(st==='MFJ')?400000:200000;
+    var ctcPhase=agi<=ctcThr?0:50*Math.ceil((agi-ctcThr)/1000);
+    var ctcApplied=Math.min(tax,Math.max(0,ctcAllowed-ctcPhase));
+    var actc=Math.min(1700*kids,0.15*Math.max(0,wages+se*0.9235-2500),Math.max(0,ctcAllowed-ctcPhase-ctcApplied));
+    var fedAfter=tax-ctcApplied-actc;
+    var ssTax=0.062*Math.min(wages,184500);
+    var medTax=0.0145*wages+addW;
+    var stateTax=stater*agi;
+    var totalTax=Math.max(0,fedAfter)+ssTax+medTax+seTot+stateTax;
+    var takeYear=wages-k401-hsa+other-Math.max(0,fedAfter)-ssTax-medTax-stateTax;
+    $('o_t_fed').textContent=money(fedAfter);
+    $('o_t_fica').textContent=money(ssTax+medTax);
+    $('o_t_total').textContent=money(totalTax);
+    $('o_t_rate').textContent = agi>0 ? pct(tax/agi*100) : '0%';
+    $('o_t_year').textContent=money(takeYear);
+    $('o_t_check').textContent = per>0 ? money(takeYear/per) : 'n/a';
+  }
+
+  ['t_wages','t_401k','t_hsa','t_se','t_other','t_item','t_state','t_kids','t_per'].forEach(function(id){$(id).addEventListener('input',taxcalc)});
+  $('t_status').addEventListener('change',taxcalc);
+  solar(); ev(); rental(); taxcalc();
+
 })();
 </script>
 </body>
