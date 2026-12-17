@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Solar, EV and Rental Property Calculators | Vaultline Digital</title>
+<meta name="description" content="Three free browser calculators: home solar payback after the 25D credit expired, EV cost per mile vs gas after the 30D credit ended, and rental property cap rate, cash flow and cash-on-cash return.">
+<style>
+  :root{--ink:#14232b;--muted:#5a6b73;--line:#d6e0e4;--bg:#f6f8f9;--card:#fff;--accent:#1f4e5f;--accent2:#0f8a7c;--warn:#8a4b0f;--warnbg:#fdf3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--accent);color:#fff;padding:28px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  header p{margin:0;color:#cfe3e8;font-size:15px}
+  main{padding:26px 0 60px}
+  h2{font-size:20px;margin:34px 0 4px}
+  h2:first-child{margin-top:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.out{grid-template-columns:1fr}}
+  .kpi{background:#eef4f6;border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;letter-spacing:.2px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.bad b{color:var(--warn)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .cta{margin-top:14px;background:#eef7f5;border:1px solid #bfe0d9;border-radius:8px;padding:12px 14px;font-size:14px}
+  .cta a{color:var(--accent);font-weight:600}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 40px}
+  .pill{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:5px;padding:2px 7px;font-size:12px;margin-left:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Free money-math calculators</h1>
+  <p>Solar payback, EV cost per mile, rental cash flow. Numbers update as you type. Nothing leaves your browser.</p>
+</div></header>
+<main class="wrap">
+
+  <h2>Home solar payback <span class="pill">25D credit expired 12/31/2025</span></h2>
+  <p class="sub">The 30% federal residential credit (IRC 25D) ended for installations after December 31, 2025, so the default credit rate is 0. Enter a state or utility incentive if you have one.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Average monthly electric bill ($)</label><input id="s_bill" type="number" value="180" min="0"></div>
+      <div><label>System size (kW)</label><input id="s_kw" type="number" value="8" min="0" step="0.1"></div>
+      <div><label>Installed cost ($/W)</label><input id="s_cpw" type="number" value="2.85" min="0" step="0.01"></div>
+      <div><label>Federal credit rate (0 to 0.30)</label><input id="s_fed" type="number" value="0" min="0" max="1" step="0.01"></div>
+      <div><label>State / local incentives ($)</label><input id="s_state" type="number" value="0" min="0"></div>
+      <div><label>Utility rate escalation (%/yr)</label><input id="s_esc" type="number" value="3.5" step="0.1"></div>
+      <div><label>Panel degradation (%/yr)</label><input id="s_deg" type="number" value="0.5" step="0.1"></div>
+      <div><label>System lifespan (years)</label><input id="s_life" type="number" value="25" min="1"></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_s_gross">$0</b><span>Gross system cost</span></div>
+      <div class="kpi"><b id="o_s_net">$0</b><span>Net cost after incentives</span></div>
+      <div class="kpi"><b id="o_s_sav">$0</b><span>Year-1 bill savings</span></div>
+      <div class="kpi"><b id="o_s_pb">0 y</b><span>Simple payback</span></div>
+      <div class="kpi"><b id="o_s_tot">$0</b><span>Lifetime savings (escalation + degradation)</span></div>
+      <div class="kpi"><b id="o_s_roi">0%</b><span>Return on net cost</span></div>
+    </div>
+    <p class="note">Model: 1,400 kWh per kW-year production, savings capped at your billed usage at $0.16/kWh blended. Educational estimate, not a quote.</p>
+    <div class="cta">Want the full 4-sheet workbook with the 25-year year-by-year schedule? <a href="https://payhip.com/b/rtjuw" target="_blank" rel="noopener">Home Solar Payback Calculator, $12</a></div>
+  </div>
+
+  <h2>EV cost per mile vs gas <span class="pill">30D credit ended 9/30/2025</span></h2>
+  <p class="sub">The $7,500 federal EV credit (IRC 30D) ended for vehicles acquired after September 30, 2025, so incentives default to 0. This compares true 5-year cost, including depreciation, insurance and charging equipment.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>EV price paid ($)</label><input id="e_price" type="number" value="42000" min="0"></div>
+      <div><label>EV incentives ($)</label><input id="e_inc" type="number" value="0" min="0"></div>
+      <div><label>EV efficiency (miles/kWh)</label><input id="e_eff" type="number" value="3.5" step="0.1" min="0.1"></div>
+      <div><label>Home electricity rate ($/kWh)</label><input id="e_hr" type="number" value="0.17" step="0.01"></div>
+      <div><label>Home charging loss (%)</label><input id="e_hl" type="number" value="10" step="1"></div>
+      <div><label>Charger + install cost ($)</label><input id="e_equip" type="number" value="1200" min="0"></div>
+      <div><label>Share of miles charged at home (%)</label><input id="e_hp" type="number" value="85" step="1"></div>
+      <div><label>Public DC fast charge ($/kWh)</label><input id="e_pr" type="number" value="0.48" step="0.01"></div>
+      <div><label>Gas car price ($)</label><input id="e_gp" type="number" value="31000" min="0"></div>
+      <div><label>Gas car efficiency (MPG)</label><input id="e_mpg" type="number" value="30" step="1" min="1"></div>
+      <div><label>Gas price ($/gallon)</label><input id="e_gasp" type="number" value="3.45" step="0.01"></div>
+      <div><label>Annual miles</label><input id="e_miles" type="number" value="12000" min="0"></div>
+      <div><label>Holding period (years)</label><input id="e_hold" type="number" value="5" min="1"></div>
+      <div><label>EV resale (% of price)</label><input id="e_evr" type="number" value="50" step="1"></div>
+      <div><label>Gas resale (% of price)</label><input id="e_gr" type="number" value="55" step="1"></div>
+      <div><label>Insurance delta EV over gas ($/yr)</label><input id="e_ins" type="number" value="480"></div>
+      <div><label>Registration delta ($/yr)</label><input id="e_reg" type="number" value="120"></div>
+      <div><label>EV maintenance savings ($/yr)</label><input id="e_maint" type="number" value="700"></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_e_evpm">$0.000</b><span>EV energy cost per mile</span></div>
+      <div class="kpi"><b id="o_e_gaspm">$0.000</b><span>Gas fuel cost per mile</span></div>
+      <div class="kpi"><b id="o_e_gap">$0</b><span>Upfront price gap</span></div>
+      <div class="kpi"><b id="o_e_be">0 mi</b><span>Break-even miles</span></div>
+      <div class="kpi"><b id="o_e_evtot">$0</b><span>EV true total cost over hold</span></div>
+      <div class="kpi"><b id="o_e_gastot">$0</b><span>Gas true total cost over hold</span></div>
+    </div>
+    <p class="note">Charging equipment cost is amortized over the holding period. Ownership add-ons are insurance + registration minus maintenance savings.</p>
+    <div class="cta">Full 4-sheet workbook with year-by-year TCO: <a href="https://payhip.com/b/9c15p" target="_blank" rel="noopener">EV Cost-Per-Mile Calculator, $12</a></div>
+  </div>
+
+  <h2>Rental property deal analyzer</h2>
+  <p class="sub">Cap rate is not cash flow. Run the debt service, vacancy and reserves first, then look at cash-on-cash.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Purchase price ($)</label><input id="r_price" type="number" value="250000" min="0"></div>
+      <div><label>Down payment (%)</label><input id="r_dp" type="number" value="25" step="1"></div>
+      <div><label>Closing costs ($)</label><input id="r_close" type="number" value="5000" min="0"></div>
+      <div><label>Rehab / make-ready ($)</label><input id="r_rehab" type="number" value="10000" min="0"></div>
+      <div><label>Mortgage rate (%)</label><input id="r_rate" type="number" value="6.5" step="0.01"></div>
+      <div><label>Loan term (years)</label><input id="r_term" type="number" value="30" min="1"></div>
+      <div><label>Monthly rent ($)</label><input id="r_rent" type="number" value="2400" min="0"></div>
+      <div><label>Vacancy rate (%)</label><input id="r_vac" type="number" value="5" step="1"></div>
+      <div><label>Property taxes ($/yr)</label><input id="r_tax" type="number" value="3600" min="0"></div>
+      <div><label>Insurance ($/yr)</label><input id="r_ins" type="number" value="1500" min="0"></div>
+      <div><label>Maintenance / reserves ($/yr)</label><input id="r_maint" type="number" value="2200" min="0"></div>
+      <div><label>Management (% of collected rent)</label><input id="r_mgmt" type="number" value="10" step="1"></div>
+      <div><label>Holding period (years)</label><input id="r_hold" type="number" value="30" min="1"></div>
+      <div><label>Annual rent growth (%)</label><input id="r_rg" type="number" value="3" step="0.1"></div>
+      <div><label>Annual appreciation (%)</label><input id="r_ap" type="number" value="3" step="0.1"></div>
+      <div><label>Selling costs at exit (%)</label><input id="r_sc" type="number" value="8" step="1"></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_r_cash">$0</b><span>Total cash invested</span></div>
+      <div class="kpi"><b id="o_r_pay">$0</b><span>Monthly mortgage payment</span></div>
+      <div class="kpi"><b id="o_r_noi">$0</b><span>Net operating income / yr</span></div>
+      <div class="kpi"><b id="o_r_cap">0%</b><span>Cap rate</span></div>
+      <div class="kpi" id="kpi_cf"><b id="o_r_cf">$0</b><span>Monthly cash flow</span></div>
+      <div class="kpi"><b id="o_r_coc">0%</b><span>Cash-on-cash return</span></div>
+      <div class="kpi"><b id="o_r_profit">$0</b><span>Total profit at exit</span></div>
+      <div class="kpi"><b id="o_r_ret">0%</b><span>Return on cash invested</span></div>
+    </div>
+    <p class="note">Educational estimates only. Verify taxes, insurance and rents with real local numbers.</p>
+    <div class="cta">Full 4-sheet workbook with property comparison and 30-year cashflow: <a href="https://payhip.com/b/yuw10" target="_blank" rel="noopener">Rental Property Deal Analyzer, $12</a></div>
+  </div>
+
+</main>
+<footer class="wrap">
+  <p>Vaultline Digital builds spreadsheet calculators for home and small-investor decisions. <a href="https://payhip.com/VaultlineDigital" target="_blank" rel="noopener">Browse the store</a>. Figures are estimates at the inputs you enter, not financial or tax advice.</p>
+</footer>
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id, d){var v=parseFloat($(id).value); return isFinite(v)?v:d};
+  var money = function(x){return (x<0?'-$':'$') + Math.abs(Math.round(x)).toLocaleString('en-US')};
+  var pct = function(x){return isFinite(x)?x.toFixed(1)+'%':'n/a'};
+
+  function solar(){
+    var bill=num('s_bill',180), kw=num('s_kw',8), cpw=num('s_cpw',2.85), fed=num('s_fed',0),
+        st=num('s_state',0), esc=num('s_esc',3.5)/100, deg=num('s_deg',0.5)/100, life=num('s_life',25);
+    var gross=kw*1000*cpw, credit=gross*fed, net=gross-credit-st;
+    var prod=kw*1400, sav=Math.min(prod, bill*12/0.16)*0.16;
+    var g=(1+esc)*(1-deg);
+    var tot = (g===1) ? sav*life : sav*((Math.pow(g,life)-1)/(g-1));
+    $('o_s_gross').textContent=money(gross);
+    $('o_s_net').textContent=money(net);
+    $('o_s_sav').textContent=money(sav);
+    $('o_s_pb').textContent = sav>0 ? (net/sav).toFixed(1)+' y' : 'n/a';
+    $('o_s_tot').textContent=money(tot);
+    $('o_s_roi').textContent = net>0 ? pct((tot-net)/net*100) : 'n/a';
+  }
+
+  function ev(){
+    var price=num('e_price',42000), inc=num('e_inc',0), eff=num('e_eff',3.5),
+        hr=num('e_hr',0.17), hl=num('e_hl',10)/100, equip=num('e_equip',1200),
+        hp=num('e_hp',85)/100, pr=num('e_pr',0.48), pl=0.08,
+        gp=num('e_gp',31000), mpg=num('e_mpg',30), gasp=num('e_gasp',3.45),
+        miles=num('e_miles',12000), hold=num('e_hold',5), evr=num('e_evr',50)/100,
+        gr=num('e_gr',55)/100, ins=num('e_ins',480), reg=num('e_reg',120), maint=num('e_maint',700);
+    var net=Math.max(0,price-inc), gap=net-gp;
+    var hm=miles*hp, pm=miles*(1-hp);
+    var evpm = miles>0 && eff>0 ? ((hm/eff*(1+hl)*hr) + (pm/eff*(1+pl)*pr) + equip/hold)/miles : 0;
+    var add = miles>0 ? (ins+reg-maint)/miles : 0;
+    var gaspm = mpg>0 ? gasp/mpg : 0;
+    var savpm = gaspm-(evpm+add);
+    var be = savpm>0 ? gap/savpm : 0;
+    var evtot = evpm*miles*hold + add*miles*hold + (net - price*evr);
+    var gastot = gaspm*miles*hold + (gp - gp*gr);
+    $('o_e_evpm').textContent='$'+evpm.toFixed(3);
+    $('o_e_gaspm').textContent='$'+gaspm.toFixed(3);
+    $('o_e_gap').textContent=money(gap);
+    $('o_e_be').textContent = savpm>0 ? Math.round(be).toLocaleString('en-US')+' mi' : 'never (EV costs more per mile)';
+    $('o_e_evtot').textContent=money(evtot);
+    $('o_e_gastot').textContent=money(gastot);
+  }
+
+  function rental(){
+    var price=num('r_price',250000), dp=num('r_dp',25)/100, close=num('r_close',5000), rehab=num('r_rehab',10000),
+        rate=num('r_rate',6.5)/100, term=num('r_term',30), rent=num('r_rent',2400), vac=num('r_vac',5)/100,
+        tax=num('r_tax',3600), ins=num('r_ins',1500), maint=num('r_maint',2200), mgmt=num('r_mgmt',10)/100,
+        hold=num('r_hold',30), rg=num('r_rg',3)/100, ap=num('r_ap',3)/100, sc=num('r_sc',8)/100;
+    var down=price*dp, loan=price-down, cash=down+close+rehab;
+    var r=rate/12, n=term*12;
+    var pay = loan<=0 ? 0 : (r===0 ? loan/n : loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1));
+    var gross=rent*12, vl=rent*12*vac;
+    var opex=tax+ins+maint+mgmt*rent*12*(1-vac);
+    var noi=gross-vl-opex;
+    var cap = (price+close+rehab)>0 ? noi/(price+close+rehab) : 0;
+    var cf=noi-pay*12, coc = cash>0 ? cf/cash : 0;
+    var val=price*Math.pow(1+ap,hold);
+    var k=Math.min(hold, term)*12;
+    var bal = loan<=0 ? 0 : loan*(Math.pow(1+r,n)-Math.pow(1+r,k))/(Math.pow(1+r,n)-1);
+    var proceeds=val*(1-sc)-bal;
+    var cum = noi*(rg===0 ? hold : (Math.pow(1+rg,hold)-1)/rg) - pay*12*hold;
+    var profit = proceeds+cum-cash;
+    $('o_r_cash').textContent=money(cash);
+    $('o_r_pay').textContent=money(pay);
+    $('o_r_noi').textContent=money(noi);
+    $('o_r_cap').textContent=pct(cap*100);
+    $('o_r_cf').textContent=money(cf/12);
+    $('o_r_coc').textContent=pct(coc*100);
+    $('o_r_profit').textContent=money(profit);
+    $('o_r_ret').textContent = cash>0 ? pct(profit/cash*100) : 'n/a';
+    $('kpi_cf').className = cf<0 ? 'kpi bad' : 'kpi';
+  }
+
+  ['s_bill','s_kw','s_cpw','s_fed','s_state','s_esc','s_deg','s_life'].forEach(function(id){$(id).addEventListener('input',solar)});
+  ['e_price','e_inc','e_eff','e_hr','e_hl','e_equip','e_hp','e_pr','e_gp','e_mpg','e_gasp','e_miles','e_hold','e_evr','e_gr','e_ins','e_reg','e_maint'].forEach(function(id){$(id).addEventListener('input',ev)});
+  ['r_price','r_dp','r_close','r_rehab','r_rate','r_term','r_rent','r_vac','r_tax','r_ins','r_maint','r_mgmt','r_hold','r_rg','r_ap','r_sc'].forEach(function(id){$(id).addEventListener('input',rental)});
+  solar(); ev(); rental();
+})();
+</script>
+</body>
+</html>
