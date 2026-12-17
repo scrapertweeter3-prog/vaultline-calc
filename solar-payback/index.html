@@ -134,9 +134,10 @@
     document.addEventListener('click', function(e){
       var a = e.target && e.target.closest ? e.target.closest('a[href*="payhip.com/b/"]') : null;
       if (!a) return;
-      var m = a.href.match(/payhip\.com\/b\/([A-Za-z0-9]+)/);
-      if (!m) return;
-      ping('click-' + m[1].toLowerCase());
+      var rest = a.href.split('payhip.com/b/')[1] || '';
+      var key = rest.split('?')[0].split('/')[0].toLowerCase();
+      if (!key) return;
+      ping('click-' + key);
       if (ref.length >= 3) ping('refclick-' + ref);
     }, true);
   } catch (err) {}
