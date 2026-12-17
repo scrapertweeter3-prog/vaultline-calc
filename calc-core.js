@@ -1,0 +1,116 @@
+/* Vaultline Digital - shared calculator math (UMD-ish, browser + node).
+   Single source of truth for the free hub and the per-calculator landing pages.
+   Every function is pure: inputs in, numbers out. No DOM, no network. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) { module.exports = factory(); }
+  else { root.VaultCalc = factory(); }
+}(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  function solar(o) {
+    var bill = o.bill, kw = o.kw, cpw = o.cpw, fed = o.fed, st = o.state,
+        esc = o.esc, deg = o.deg, life = o.life;
+    var gross = kw * 1000 * cpw, credit = gross * fed, net = gross - credit - st;
+    var prod = kw * 1400, sav = Math.min(prod, bill * 12 / 0.16) * 0.16;
+    var g = (1 + esc) * (1 - deg);
+    var tot = (g === 1) ? sav * life : sav * ((Math.pow(g, life) - 1) / (g - 1));
+    return {
+      gross: gross, net: net, sav: sav,
+      pb: sav > 0 ? net / sav : null,
+      tot: tot,
+      roi: net > 0 ? (tot - net) / net * 100 : null
+    };
+  }
+
+  function ev(o) {
+    var price = o.price, inc = o.inc, eff = o.eff, hr = o.hr, hl = o.hl,
+        equip = o.equip, hp = o.hp, pr = o.pr, pl = 0.08,
+        gp = o.gp, mpg = o.mpg, gasp = o.gasp, miles = o.miles, hold = o.hold,
+        evr = o.evr, gr = o.gr, ins = o.ins, reg = o.reg, maint = o.maint;
+    var net = Math.max(0, price - inc), gap = net - gp;
+    var hm = miles * hp, pm = miles * (1 - hp);
+    var evpm = miles > 0 && eff > 0 ? ((hm / eff * (1 + hl) * hr) + (pm / eff * (1 + pl) * pr) + equip / hold) / miles : 0;
+    var add = miles > 0 ? (ins + reg - maint) / miles : 0;
+    var gaspm = mpg > 0 ? gasp / mpg : 0;
+    var savpm = gaspm - (evpm + add);
+    var be = savpm > 0 ? gap / savpm : 0;
+    var evtot = evpm * miles * hold + add * miles * hold + (net - price * evr);
+    var gastot = gaspm * miles * hold + (gp - gp * gr);
+    return { evpm: evpm, gaspm: gaspm, gap: gap, savpm: savpm, be: be, evtot: evtot, gastot: gastot };
+  }
+
+  function rental(o) {
+    var price = o.price, dp = o.dp, close = o.close, rehab = o.rehab, rate = o.rate,
+        term = o.term, rent = o.rent, vac = o.vac, tax = o.tax, ins = o.ins,
+        maint = o.maint, mgmt = o.mgmt, hold = o.hold, rg = o.rg, ap = o.ap, sc = o.sc;
+    var down = price * dp, loan = price - down, cash = down + close + rehab;
+    var r = rate / 12, n = term * 12;
+    var pay = loan <= 0 ? 0 : (r === 0 ? loan / n : loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
+    var gross = rent * 12, vl = rent * 12 * vac;
+    var opex = tax + ins + maint + mgmt * rent * 12 * (1 - vac);
+    var noi = gross - vl - opex;
+    var cap = (price + close + rehab) > 0 ? noi / (price + close + rehab) : 0;
+    var cf = noi - pay * 12, coc = cash > 0 ? cf / cash : 0;
+    var val = price * Math.pow(1 + ap, hold);
+    var k = Math.min(hold, term) * 12;
+    var bal = loan <= 0 ? 0 : loan * (Math.pow(1 + r, n) - Math.pow(1 + r, k)) / (Math.pow(1 + r, n) - 1);
+    var proceeds = val * (1 - sc) - bal;
+    var cum = noi * (rg === 0 ? hold : (Math.pow(1 + rg, hold) - 1) / rg) - pay * 12 * hold;
+    var profit = proceeds + cum - cash;
+    return { cash: cash, pay: pay, noi: noi, cap: cap * 100, cf: cf / 12, coc: coc * 100, profit: profit, ret: cash > 0 ? profit / cash * 100 : null };
+  }
+
+  var BR = {
+    Single: [12400, 50400, 105700, 201775, 256225, 640600],
+    MFJ: [24800, 100800, 211400, 403550, 512450, 768700],
+    HoH: [17700, 67450, 105700, 201750, 256200, 640600],
+    MFS: [12400, 50400, 105700, 201775, 256225, 384350]
+  };
+  var RATES = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+  var STD = { Single: 16100, MFJ: 32200, HoH: 24150, MFS: 16100 };
+  var ADDSTD_THRESH = { Single: 200000, MFJ: 250000, HoH: 200000, MFS: 125000 };
+
+  function takeHome(o) {
+    var st = o.status, wages = o.wages, k401 = o.k401, hsa = o.hsa, se = o.se,
+        other = o.other, item = o.item, stater = o.state, kids = o.kids, per = o.per;
+    var b = BR[st];
+    var std = STD[st], ded = Math.max(std, item);
+    var ne = se * 0.9235;
+    var seSS = 0.124 * Math.min(ne, Math.max(0, 184500 - Math.min(wages, 184500)));
+    var seMed = 0.029 * ne;
+    var addThr = ADDSTD_THRESH[st];
+    var addAll = Math.max(0, wages + ne - addThr);
+    var addW = Math.max(0, wages - addThr);
+    var addSE = Math.max(0, addAll - addW);
+    var seTot = seSS + seMed + addSE;
+    var halfSE = (seSS + seMed) / 2;
+    var agi = wages - k401 - hsa + other + se - halfSE;
+    var ti = Math.max(0, agi - ded);
+    var tax = 0, prev = 0;
+    for (var i = 0; i < 7; i++) {
+      var inc = RATES[i] - (i ? RATES[i - 1] : 0);
+      tax += inc * Math.max(ti - prev, 0);
+      if (i < 6) prev = b[i];
+    }
+    tax = Math.max(tax, 0);
+    var ctcAllowed = kids * 2200;
+    var ctcThr = (st === "MFJ") ? 400000 : 200000;
+    var ctcPhase = agi <= ctcThr ? 0 : 50 * Math.ceil((agi - ctcThr) / 1000);
+    var ctcApplied = Math.min(tax, Math.max(0, ctcAllowed - ctcPhase));
+    var actc = Math.min(1700 * kids, 0.15 * Math.max(0, wages + se * 0.9235 - 2500), Math.max(0, ctcAllowed - ctcPhase - ctcApplied));
+    var fedAfter = tax - ctcApplied - actc;
+    var ssTax = 0.062 * Math.min(wages, 184500);
+    var medTax = 0.0145 * wages + addW;
+    var stateTax = stater * agi;
+    var totalTax = Math.max(0, fedAfter) + ssTax + medTax + seTot + stateTax;
+    var takeYear = wages - k401 - hsa + other - Math.max(0, fedAfter) - ssTax - medTax - stateTax;
+    return {
+      fed: fedAfter, fica: ssTax + medTax, total: totalTax,
+      rate: agi > 0 ? tax / agi * 100 : 0,
+      hasAgi: agi > 0,
+      year: takeYear, check: per > 0 ? takeYear / per : null
+    };
+  }
+
+  return { solar: solar, ev: ev, rental: rental, takeHome: takeHome };
+}));
