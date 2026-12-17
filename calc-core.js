@@ -114,6 +114,39 @@
              tiB: tiB, tiA: tiA, taxB: tb, taxA: ta, saved: tb - ta };
   }
 
+  /* 2026 QBI deduction (IRC 199A), same line math as the paid workbook:
+     20% of QBI, threshold $201,750 ($201,775 MFS, $403,500 MFJ), phase-in range
+     $75,000 ($150,000 MFJ), W-2 wage/UBIA limitation max(50% wages, 25% wages +
+     2.5% UBIA), SSTB applicable percentage = 1 - excess/range, 20% of taxable
+     income minus net capital gain cap, $400 minimum when active QBI >= $1,000. */
+  function qbi(o) {
+    var st = o.status, ti = o.ti, q = o.qbi, w2 = o.w2, ub = o.ubia, ncg = o.ncg, reit = o.reit || 0;
+    var thr = st === "MFJ" ? 403500 : (st === "MFS" ? 201775 : 201750);
+    var rng = st === "MFJ" ? 150000 : 75000;
+    var excess = Math.max(0, ti - thr);
+    var phase = rng <= 0 ? 0 : Math.min(1, excess / rng);
+    var app = o.sstb === "yes" ? Math.max(0, 1 - phase) : 1;
+    var aq = q * app, aw = w2 * app, au = ub * app;
+    var p20 = Math.max(0, 0.2 * aq);
+    var lim = Math.max(0.5 * aw, 0.25 * aw + 0.025 * au);
+    var comp;
+    if (ti <= thr) comp = p20;
+    else if (phase >= 1) comp = Math.min(p20, lim);
+    else if (lim < p20) comp = p20 - (p20 - lim) * phase;
+    else comp = p20;
+    var reitC = 0.2 * Math.max(0, reit);
+    var combined = comp + reitC;
+    var incLim = 0.2 * Math.max(0, ti - ncg);
+    var beforeMin = Math.min(combined, incLim);
+    var elig = (o.mp === "yes" && q >= 1000);
+    var total = elig ? Math.max(beforeMin, 400) : beforeMin;
+    var tiAfter = Math.max(0, ti - total);
+    var taxB = bracketTax(ti, st), taxA = bracketTax(tiAfter, st);
+    return { thr: thr, rng: rng, phase: phase, app: app, lim: lim, comp: comp,
+             combined: combined, incLim: incLim, beforeMin: beforeMin,
+             total: total, taxB: taxB, taxA: taxA, saved: taxB - taxA, tiAfter: tiAfter };
+  }
+
   function takeHome(o) {
     var st = o.status, wages = o.wages, k401 = o.k401, hsa = o.hsa, se = o.se,
         other = o.other, item = o.item, stater = o.state, kids = o.kids, per = o.per;
@@ -156,5 +189,5 @@
     };
   }
 
-  return { solar: solar, ev: ev, rental: rental, takeHome: takeHome, s1a: s1a };
+  return { solar: solar, ev: ev, rental: rental, takeHome: takeHome, s1a: s1a, qbi: qbi };
 }));
