@@ -70,6 +70,50 @@
   var STD = { Single: 16100, MFJ: 32200, HoH: 24150, MFS: 16100 };
   var ADDSTD_THRESH = { Single: 200000, MFJ: 250000, HoH: 200000, MFS: 125000 };
 
+  function bracketTax(ti, status) {
+    var b = BR[status], tax = 0, prev = 0;
+    for (var i = 0; i < 7; i++) {
+      var inc = RATES[i] - (i ? RATES[i - 1] : 0);
+      tax += inc * Math.max(ti - prev, 0);
+      if (i < 6) prev = b[i];
+    }
+    return Math.max(tax, 0);
+  }
+
+  /* 2026 Schedule 1-A additional deductions, same line math as the paid workbook:
+     tips cap $25,000 (phaseout -$100 per $1,000 MAGI over $150k / $300k MFJ, rounded down),
+     overtime cap $12,500 / $25,000 MFJ (same phaseout), car loan interest cap $10,000
+     (phaseout -$200 per $1,000 over $100k / $200k MFJ, rounded up), senior $6,000 per
+     qualifying person (phaseout 6% of MAGI over $75k / $150k). MFS gets none of the
+     tips, overtime or senior deduction. */
+  function s1a(o) {
+    var status = o.status, magi = o.magi, tips = o.tips, ot = o.ot, car = o.car;
+    var mfj = status === "MFJ", mfs = status === "MFS";
+    var thr = mfj ? 300000 : 150000;
+    var red = (!mfs && magi > thr) ? 100 * Math.floor((magi - thr) / 1000) : 0;
+    if (mfs) red = 0;
+    var tipsCap = mfs ? 0 : Math.min(tips, 25000);
+    var tipsD = mfs ? 0 : Math.max(0, tipsCap - red);
+    var otCap = mfs ? 0 : Math.min(ot, mfj ? 25000 : 12500);
+    var otD = mfs ? 0 : Math.max(0, otCap - red);
+    var carCap = Math.min(car, 10000);
+    var cthr = mfj ? 200000 : 100000;
+    var cred = magi <= cthr ? 0 : 200 * Math.ceil((magi - cthr) / 1000);
+    var carD = Math.max(0, carCap - cred);
+    var nSen = (o.senSelf === "yes" ? 1 : 0) + ((mfj && o.senSpouse === "yes") ? 1 : 0);
+    var sth = mfj ? 150000 : 75000;
+    var sRed = (!mfs && magi > sth) ? 0.06 * (magi - sth) : 0;
+    var senD = mfs ? 0 : nSen * Math.max(0, 6000 - sRed);
+    var total = tipsD + otD + carD + senD;
+    var std = STD[status];
+    var tiB = Math.max(0, magi - std);
+    var tiA = Math.max(0, tiB - total);
+    var tb = bracketTax(tiB, status);
+    var ta = bracketTax(tiA, status);
+    return { tips: tipsD, ot: otD, car: carD, sen: senD, total: total,
+             tiB: tiB, tiA: tiA, taxB: tb, taxA: ta, saved: tb - ta };
+  }
+
   function takeHome(o) {
     var st = o.status, wages = o.wages, k401 = o.k401, hsa = o.hsa, se = o.se,
         other = o.other, item = o.item, stater = o.state, kids = o.kids, per = o.per;
@@ -112,5 +156,5 @@
     };
   }
 
-  return { solar: solar, ev: ev, rental: rental, takeHome: takeHome };
+  return { solar: solar, ev: ev, rental: rental, takeHome: takeHome, s1a: s1a };
 }));
