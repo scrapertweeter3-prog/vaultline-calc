@@ -189,5 +189,125 @@
     };
   }
 
-  return { solar: solar, ev: ev, rental: rental, takeHome: takeHome, s1a: s1a, qbi: qbi };
+
+  /* 2026 estimated tax + Form 2210 underpayment penalty, same line math as the
+     paid workbook: 1040-ES safe harbor (90% of 2026 tax, or 66 2/3% farmers;
+     100% / 110% prior-year), $1,000 floor, the four 2026 due dates, payment
+     crediting in due-date order, the 2026 quarterly underpayment rates by day
+     count (6% Q2, 7% Q3, 7% Q4, 8% Q1 2027) and the Schedule AI annualized
+     income method (4 / 2.4 / 1.5 / 1; 22.5 / 45 / 67.5 / 90%; prorated SS
+     limits 46,125 / 76,875 / 123,000 / 184,500). */
+  function estTax(o) {
+    var st = o.status;
+    var wages = Math.max(0, o.wages || 0), se = Math.max(0, o.se || 0), other = o.other || 0;
+    var ne = se * 0.9235;
+    var wUnderBase = Math.min(wages, 184500);
+    var seSS = 0.124 * Math.min(ne, Math.max(0, 184500 - wUnderBase));
+    var seMed = 0.029 * ne;
+    var seTax = seSS + seMed, halfSE = seTax / 2;
+    var agi = wages + se + other - halfSE;
+    var std = STD[st];
+    var ti = Math.max(0, agi - std);
+    var taxBefore = bracketTax(ti, st);
+    var credits = Math.max(0, o.credits || 0);
+    var taxAfter = Math.max(0, taxBefore - credits);
+    var addThr = st === "MFJ" ? 250000 : (st === "MFS" ? 125000 : 200000);
+    var addMed = 0.009 * Math.max(0, wages + ne - addThr);
+    var totalTax = taxAfter + seTax + addMed;
+    var farmer = o.farmer === "yes";
+    var agi2025 = o.agi2025 || 0, tax2025 = o.tax2025 || 0;
+    var h90 = farmer ? (2 / 3) * totalTax : 0.9 * totalTax;
+    var prior = farmer ? tax2025 : (agi2025 > (st === "MFS" ? 75000 : 150000) ? 1.1 * tax2025 : tax2025);
+    var req = Math.min(h90, prior);
+    var inst = req / 4;
+    var withheld = Math.max(0, o.withheld || 0);
+    var dueAfterWh = Math.max(0, req - withheld);
+    var status;
+    if (Math.max(0, totalTax - withheld) < 1000) status = "no-penalty-under-1000";
+    else if (withheld >= req) status = "safe-harbor-met";
+    else status = "payments-needed";
+
+    /* Penalty 2210 sheet */
+    var p4 = Math.max(0, taxAfter + seTax + addMed - 0);
+    var p5 = farmer ? (2 / 3) * p4 : 0.9 * p4;
+    var p9 = Math.min(p5, prior);
+    var ai = o.ai ? o.ai : null;
+    var ai27 = null;
+    if (ai) ai27 = scheduleAI(ai, st, p9);
+    var meth = o.method === "annualized" && ai27 ? "annualized" : "regular";
+    var due = [0, 0, 0, 0];
+    for (var c = 0; c < 4; c++) {
+      due[c] = meth === "regular" ? 0.25 * p9 : ai27[c];
+    }
+    var paid = o.paid || [0, 0, 0, 0];
+    var DUE = ["2026-04-15", "2026-06-15", "2026-09-15", "2027-01-15"];
+    var payDates = o.payDates || ["2027-04-15", "2027-04-15", "2027-04-15", "2027-04-15"];
+    var l12 = [0, 0, 0, 0], l13 = [0, 0, 0, 0], l14 = [0, 0, 0, 0], l15 = [0, 0, 0, 0];
+    var l16 = [0, 0, 0, 0], l17 = [0, 0, 0, 0], l18 = [0, 0, 0, 0], l11 = [0, 0, 0, 0];
+    for (var c = 0; c < 4; c++) l11[c] = Math.max(0, paid[c] || 0);
+    for (c = 0; c < 4; c++) {
+      l12[c] = c === 0 ? 0 : l18[c - 1];
+      l13[c] = l11[c] + l12[c];
+      l14[c] = c === 0 ? 0 : l16[c - 1] + l17[c - 1];
+      l15[c] = c === 0 ? l11[c] : Math.max(0, l13[c] - l14[c]);
+      l16[c] = (l15[c] === 0) ? (l13[c] - l14[c]) : 0;
+      l17[c] = (due[c] >= l15[c]) ? (due[c] - l15[c]) : 0;
+      l18[c] = (l15[c] > due[c]) ? (l15[c] - due[c]) : 0;
+    }
+    var penBy = [0, 0, 0, 0], pen = 0;
+    for (c = 0; c < 4; c++) {
+      var cap = Math.min(days(payDates[c]), days("2027-04-15"));
+      var d6 = Math.max(0, Math.min(cap, days("2026-06-30")) - Math.max(days(DUE[c]), days("2026-04-01")));
+      var d7 = Math.max(0, Math.min(cap, days("2026-12-31")) - Math.max(days(DUE[c]), days("2026-07-01")));
+      var d8 = Math.max(0, Math.min(cap, days("2027-04-15")) - Math.max(days(DUE[c]), days("2027-01-01")));
+      penBy[c] = l17[c] * ((0.06 / 365) * d6 + (0.07 / 365) * d7 + (0.08 / 365) * d8);
+      pen += penBy[c];
+    }
+    return {
+      seTax: seTax, halfSE: halfSE, agi: agi, ti: ti, taxBefore: taxBefore,
+      taxAfter: taxAfter, addMed: addMed, totalTax: totalTax, h90: h90,
+      prior: prior, req: req, inst: inst, dueAfterWh: dueAfterWh, status: status,
+      p4: p4, p5: p5, p9: p9, due: due, und: l17, over: l18, penBy: penBy,
+      penTotal: pen, ai27: ai27, method: meth
+    };
+  }
+
+  function days(iso) {
+    var p = iso.split("-");
+    return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000;
+  }
+
+  /* 2026 Schedule AI (annualized income installment method), draft Form 2210.
+     Returns line 27 for each of the four cumulative columns. */
+  function scheduleAI(ai, st, p9) {
+    var ann = [4, 2.4, 1.5, 1], app = [0.225, 0.45, 0.675, 0.9];
+    var ssLim = [46125, 76875, 123000, 184500];
+    var wf = [0.496, 0.2976, 0.186, 0.124], mf = [0.116, 0.0696, 0.0435, 0.029];
+    var out = [0, 0, 0, 0], prev26 = 0, prev27 = 0, sum27 = 0;
+    for (var c = 0; c < 4; c++) {
+      var agiP = ai.agi[c] || 0, itemP = ai.item[c] || 0;
+      var l3 = agiP * ann[c];
+      var l6 = itemP * ann[c];
+      var l7 = STD[st];
+      var l8 = Math.max(l6, l7);
+      var l9a = ai.qbi[c] || 0, l9b = ai.addDed[c] || 0;
+      var l10 = l8 + l9a + l9b;
+      var l13 = Math.max(0, l3 - l10);
+      var l14 = bracketTax(l13, st);
+      var l15 = wf[c] * Math.min(ai.seNet[c] || 0, Math.max(0, ssLim[c] - (ai.wages[c] || 0))) + mf[c] * (ai.seNet[c] || 0);
+      var l17 = l14 + l15 + (ai.otherTax[c] || 0);
+      var l19 = Math.max(0, l17 - (ai.credits[c] || 0));
+      var l21 = l19 * app[c];
+      var l23 = Math.max(0, l21 - sum27);
+      var l24 = 0.25 * p9;
+      var l25 = c === 0 ? 0 : prev26 - prev27;
+      var l26 = l24 + l25;
+      var l27 = Math.min(l23, l26);
+      out[c] = l27;
+      prev26 = l26; prev27 = l27; sum27 += l27;
+    }
+    return out;
+  }
+
+  return { solar: solar, ev: ev, rental: rental, takeHome: takeHome, s1a: s1a, qbi: qbi, estTax: estTax, scheduleAI: scheduleAI, bracketTax: bracketTax };
 }));
