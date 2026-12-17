@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Property Cash Flow and Cap Rate Calculator | Vaultline Digital</title>
+<meta name="description" content="Free rental deal analyzer: mortgage payment, net operating income, cap rate, monthly cash flow, cash-on-cash return and exit profit. Cap rate is not cash flow; run the debt service first.">
+<link rel="canonical" href="https://scrapertweeter3-prog.github.io/vaultline-calc/rental-deal-analyzer/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://scrapertweeter3-prog.github.io/vaultline-calc/rental-deal-analyzer/#app","name":"Rental property deal analyzer calculator","url":"https://scrapertweeter3-prog.github.io/vaultline-calc/rental-deal-analyzer/","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vaultline Digital calculators","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/"},{"@type":"ListItem","position":2,"name":"Rental property deal analyzer","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/rental-deal-analyzer/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my cash flow negative when the cap rate looks fine?","acceptedAnswer":{"@type":"Answer","text":"Cap rate is pre-debt: NOI divided by all-in cost. Monthly cash flow subtracts the mortgage. A property can post a 7% cap rate with a 7.5% loan and still lose money every month."}},{"@type":"Question","name":"What goes into net operating income?","acceptedAnswer":{"@type":"Answer","text":"Rent at your stated vacancy, minus property taxes, insurance, maintenance reserves and property management as a percentage of collected rent."}},{"@type":"Question","name":"How is the exit profit calculated?","acceptedAnswer":{"@type":"Answer","text":"Appreciated value minus selling costs minus remaining loan balance, plus the accumulated NOI less mortgage payments, minus the cash you put in (down payment, closing costs, rehab)."}}]}]}</script>
+<style>
+  :root{--ink:#14232b;--muted:#5a6b73;--line:#d6e0e4;--bg:#f6f8f9;--card:#fff;--accent:#1f4e5f;--accent2:#0f8a7c;--warn:#8a4b0f;--warnbg:#fdf3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--accent);color:#fff;padding:28px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  header p{margin:0;color:#cfe3e8;font-size:15px}
+  main{padding:26px 0 60px}
+  h2{font-size:20px;margin:34px 0 4px}
+  h2:first-child{margin-top:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.out{grid-template-columns:1fr}}
+  .kpi{background:#eef4f6;border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;letter-spacing:.2px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.bad b{color:var(--warn)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .cta{margin-top:14px;background:#eef7f5;border:1px solid #bfe0d9;border-radius:8px;padding:12px 14px;font-size:14px}
+  .cta a{color:var(--accent);font-weight:600}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 40px}
+  .pill{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:5px;padding:2px 7px;font-size:12px;margin-left:6px}
+</style>
+<style>
+  .qa{margin:10px 0;border-top:1px solid var(--line);padding-top:10px}
+  .qa summary{cursor:pointer;font-weight:600;font-size:15px}
+  .qa p{font-size:14px;color:#2a3a42}
+  .hint{font-size:14px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Rental property deal analyzer</h1>
+  <p>Free browser calculator. Numbers update as you type. Nothing leaves your browser. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" style="color:#cfe3e8">All free calculators</a></p>
+</div></header>
+<main class="wrap">
+<h2>Rental property deal analyzer</h2>
+  <p class="sub">Cap rate is not cash flow. Run the debt service, vacancy and reserves first, then look at cash-on-cash.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Purchase price ($)</label><input id="r_price" type="number" value="250000" min="0"></div>
+      <div><label>Down payment (%)</label><input id="r_dp" type="number" value="25" step="1"></div>
+      <div><label>Closing costs ($)</label><input id="r_close" type="number" value="5000" min="0"></div>
+      <div><label>Rehab / make-ready ($)</label><input id="r_rehab" type="number" value="10000" min="0"></div>
+      <div><label>Mortgage rate (%)</label><input id="r_rate" type="number" value="6.5" step="0.01"></div>
+      <div><label>Loan term (years)</label><input id="r_term" type="number" value="30" min="1"></div>
+      <div><label>Monthly rent ($)</label><input id="r_rent" type="number" value="2400" min="0"></div>
+      <div><label>Vacancy rate (%)</label><input id="r_vac" type="number" value="5" step="1"></div>
+      <div><label>Property taxes ($/yr)</label><input id="r_tax" type="number" value="3600" min="0"></div>
+      <div><label>Insurance ($/yr)</label><input id="r_ins" type="number" value="1500" min="0"></div>
+      <div><label>Maintenance / reserves ($/yr)</label><input id="r_maint" type="number" value="2200" min="0"></div>
+      <div><label>Management (% of collected rent)</label><input id="r_mgmt" type="number" value="10" step="1"></div>
+      <div><label>Holding period (years)</label><input id="r_hold" type="number" value="30" min="1"></div>
+      <div><label>Annual rent growth (%)</label><input id="r_rg" type="number" value="3" step="0.1"></div>
+      <div><label>Annual appreciation (%)</label><input id="r_ap" type="number" value="3" step="0.1"></div>
+      <div><label>Selling costs at exit (%)</label><input id="r_sc" type="number" value="8" step="1"></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_r_cash">$0</b><span>Total cash invested</span></div>
+      <div class="kpi"><b id="o_r_pay">$0</b><span>Monthly mortgage payment</span></div>
+      <div class="kpi"><b id="o_r_noi">$0</b><span>Net operating income / yr</span></div>
+      <div class="kpi"><b id="o_r_cap">0%</b><span>Cap rate</span></div>
+      <div class="kpi" id="kpi_cf"><b id="o_r_cf">$0</b><span>Monthly cash flow</span></div>
+      <div class="kpi"><b id="o_r_coc">0%</b><span>Cash-on-cash return</span></div>
+      <div class="kpi"><b id="o_r_profit">$0</b><span>Total profit at exit</span></div>
+      <div class="kpi"><b id="o_r_ret">0%</b><span>Return on cash invested</span></div>
+    </div>
+    <p class="note">Educational estimates only. Verify taxes, insurance and rents with real local numbers.</p>
+    <div class="cta">Full 4-sheet workbook with property comparison and 30-year cashflow: <a href="https://payhip.com/b/yuw10" target="_blank" rel="noopener">Rental Property Deal Analyzer, $12</a></div>
+  </div>
+
+  <h2>How to read the numbers</h2>
+  <p class="sub">Same math as the paid workbook's main sheet, run in your browser.</p>
+  <div class="card">
+  <details class="qa"><summary>Why is my cash flow negative when the cap rate looks fine?</summary><p>Cap rate is pre-debt: NOI divided by all-in cost. Monthly cash flow subtracts the mortgage. A property can post a 7% cap rate with a 7.5% loan and still lose money every month.</p></details>
+  <details class="qa"><summary>What goes into net operating income?</summary><p>Rent at your stated vacancy, minus property taxes, insurance, maintenance reserves and property management as a percentage of collected rent.</p></details>
+  <details class="qa"><summary>How is the exit profit calculated?</summary><p>Appreciated value minus selling costs minus remaining loan balance, plus the accumulated NOI less mortgage payments, minus the cash you put in (down payment, closing costs, rehab).</p></details>
+  </div>
+
+  <h2>Want the full workbook?</h2>
+  <div class="card">
+    <p class="hint">Full 4-sheet workbook with property comparison and 30-year cashflow. <a href="https://payhip.com/b/yuw10" target="_blank" rel="noopener">Rental Property Deal Analyzer, $12</a>.
+    On sale 20% off through Dec 31 2026 ($9.60).</p>
+    <p class="hint">Or the 2026 Tax Pack Bundle, all four tax workbooks in one ZIP: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">$29</a>, code TAXSEASON15 takes 15% off ($24.65).</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Vaultline Digital builds spreadsheet calculators for home and small-investor decisions. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" target="_blank" rel="noopener">Free calculators</a> &middot; <a href="https://payhip.com/VaultlineDigital" target="_blank" rel="noopener">Browse the store</a>. Figures are estimates at the inputs you enter, not financial or tax advice.</p>
+</footer>
+<script src="../calc-core.js"></script>
+<script>
+(function(){
+  var C = window.VaultCalc;
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id, d){var v=parseFloat($(id).value); return isFinite(v)?v:d};
+  var money = function(x){return (x<0?'-$':'$') + Math.abs(Math.round(x)).toLocaleString('en-US')};
+  var pct = function(x){return isFinite(x)?x.toFixed(1)+'%':'n/a'};
+  function rental(){
+    var r = C.rental({
+      price:num('r_price',250000), dp:num('r_dp',25)/100, close:num('r_close',5000),
+      rehab:num('r_rehab',10000), rate:num('r_rate',6.5)/100, term:num('r_term',30),
+      rent:num('r_rent',2400), vac:num('r_vac',5)/100, tax:num('r_tax',3600),
+      ins:num('r_ins',1500), maint:num('r_maint',2200), mgmt:num('r_mgmt',10)/100,
+      hold:num('r_hold',30), rg:num('r_rg',3)/100, ap:num('r_ap',3)/100, sc:num('r_sc',8)/100
+    });
+    $('o_r_cash').textContent=money(r.cash);
+    $('o_r_pay').textContent=money(r.pay);
+    $('o_r_noi').textContent=money(r.noi);
+    $('o_r_cap').textContent=pct(r.cap);
+    $('o_r_cf').textContent=money(r.cf);
+    $('o_r_coc').textContent=pct(r.coc);
+    $('o_r_profit').textContent=money(r.profit);
+    $('o_r_ret').textContent = r.ret!==null ? pct(r.ret) : 'n/a';
+    $('kpi_cf').className = r.cf<0 ? 'kpi bad' : 'kpi';
+  }
+  ['r_price','r_dp','r_close','r_rehab','r_rate','r_term','r_rent','r_vac','r_tax','r_ins','r_maint','r_mgmt','r_hold','r_rg','r_ap','r_sc'].forEach(function(id){$(id).addEventListener('input',rental)});
+  rental();
+})();
+</script>
+</body>
+</html>
