@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBI Deduction Calculator 2026 (Section 199A): 20% pass-through, wage cap, SSTB phase-out | Vaultline Digital</title>
+<meta name="description" content="Free 2026 QBI deduction calculator. Section 199A thresholds $201,750 Single / $403,500 joint, the $75,000 / $150,000 phase-in range, the greater of 50% W-2 wages or 25% of W-2 wages plus 2.5% UBIA, the SSTB phase-out, the 20% taxable income limit and the $400 minimum deduction.">
+<link rel="canonical" href="https://scrapertweeter3-prog.github.io/vaultline-calc/qbi-deduction/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://scrapertweeter3-prog.github.io/vaultline-calc/qbi-deduction/#app","name":"2026 QBI deduction (Section 199A) calculator","url":"https://scrapertweeter3-prog.github.io/vaultline-calc/qbi-deduction/","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vaultline Digital calculators","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/"},{"@type":"ListItem","position":2,"name":"2026 QBI deduction (Section 199A)","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/qbi-deduction/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 2026 QBI threshold?","acceptedAnswer":{"@type":"Answer","text":"$201,750 for Single and Head of household, $201,775 for married filing separately, and $403,500 for married filing jointly. Below the threshold the deduction is simply 20% of qualified business income (subject to the taxable income limit)."}},{"@type":"Question","name":"What is the phase-in range in 2026?","acceptedAnswer":{"@type":"Answer","text":"$75,000 for Single, HoH and MFS, and $150,000 for joint filers (widened by the 2025 tax law). Inside the range the deduction is limited by W-2 wages and UBIA of qualified property, phased in by the excess over the threshold divided by the range."}},{"@type":"Question","name":"How do W-2 wages and UBIA cap the deduction?","acceptedAnswer":{"@type":"Answer","text":"Above the phase-in range the deduction cannot exceed the greater of 50% of W-2 wages paid by the business or 25% of W-2 wages plus 2.5% of the unadjusted basis of qualified property. Inside the range that cap phases in instead of applying all at once."}},{"@type":"Question","name":"What happens for a specified service trade or business (SSTB)?","acceptedAnswer":{"@type":"Answer","text":"An SSTB (law, health, consulting, financial services, brokerage, athletics, performing arts) loses its deduction by the top of the phase-in range: the applicable percentage drops from 100% to 0% as taxable income rises through the range, cutting QBI, W-2 wages and UBIA proportionally."}}]}]}</script>
+<style>
+  :root{--ink:#14232b;--muted:#5a6b73;--line:#d6e0e4;--bg:#f6f8f9;--card:#fff;--accent:#1f4e5f;--accent2:#0f8a7c;--warn:#8a4b0f;--warnbg:#fdf3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--accent);color:#fff;padding:28px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  header p{margin:0;color:#cfe3e8;font-size:15px}
+  main{padding:26px 0 60px}
+  h2{font-size:20px;margin:34px 0 4px}
+  h2:first-child{margin-top:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.out{grid-template-columns:1fr}}
+  .kpi{background:#eef4f6;border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;letter-spacing:.2px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.bad b{color:var(--warn)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .cta{margin-top:14px;background:#eef7f5;border:1px solid #bfe0d9;border-radius:8px;padding:12px 14px;font-size:14px}
+  .cta a{color:var(--accent);font-weight:600}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 40px}
+  .subnav{font-size:13px;margin:10px 0 0}
+  .subnav a{color:#1f4e5f}
+  .pill{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:5px;padding:2px 7px;font-size:12px;margin-left:6px}
+</style>
+<style>
+  .qa{margin:10px 0;border-top:1px solid var(--line);padding-top:10px}
+  .qa summary{cursor:pointer;font-weight:600;font-size:15px}
+  .qa p{font-size:14px;color:#2a3a42}
+  .hint{font-size:14px;margin:8px 0}
+  .subnav{font-size:13px;margin-top:6px}
+  .subnav a{color:#cfe3e8}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>2026 QBI deduction (Section 199A)</h1>
+  <p>Free browser calculator. Numbers update as you type. Nothing leaves your browser. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" style="color:#cfe3e8">All free calculators</a></p>
+  <p class="subnav"><a href="../solar-payback/" style="color:#cfe3e8">Home solar payback</a> &middot; <a href="../ev-cost-per-mile/" style="color:#cfe3e8">EV cost per mile vs gas</a> &middot; <a href="../rental-deal-analyzer/" style="color:#cfe3e8">Rental property deal analyzer</a> &middot; <a href="../schedule-1a-deductions/" style="color:#cfe3e8">2026 Schedule 1-A additional deductions</a> &middot; <a href="../take-home-pay/" style="color:#cfe3e8">2026 take-home pay</a></p>
+</div></header>
+<main class="wrap">
+<h2>2026 QBI deduction (Section 199A) <span class="pill">20% pass-through, wage cap, SSTB phase-out</span></h2>
+  <p class="sub">The 20% pass-through deduction line by line: 2026 thresholds $201,750 ($403,500 joint), the widened $75,000 / $150,000 phase-in range, the W-2 wage and UBIA limitation, the SSTB phase-out and the $400 minimum. Mirrors the paid workbook's main sheet exactly.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Filing status</label>
+        <select id="q_status" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)">
+          <option value="Single">Single</option><option value="MFJ">Married filing jointly</option>
+          <option value="HoH">Head of household</option><option value="MFS">Married filing separately</option>
+        </select></div>
+      <div><label>Taxable income before the QBI deduction (Form 1040 line 15) ($)</label><input id="q_ti" type="number" value="200000" min="0"></div>
+      <div><label>Qualified business income, net QBI from the trade or business ($)</label><input id="q_qbi" type="number" value="150000" min="0"></div>
+      <div><label>W-2 wages paid by the business, allocable share ($)</label><input id="q_w2" type="number" value="0" min="0"></div>
+      <div><label>UBIA of qualified property, allocable share ($)</label><input id="q_ubia" type="number" value="0" min="0"></div>
+      <div><label>Net capital gain plus qualified dividends ($)</label><input id="q_ncg" type="number" value="0" min="0"></div>
+      <div><label>Qualified REIT dividends + qualified PTP income ($)</label><input id="q_reit" type="number" value="0" min="0"></div>
+      <div><label>Specified service trade or business (law, health, consulting, financial, brokerage, athletics, performing arts)</label>
+        <select id="q_sstb" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)">
+          <option value="no">No</option><option value="yes">Yes</option>
+        </select></div>
+      <div><label>Materially participate in the business</label>
+        <select id="q_mp" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)">
+          <option value="yes">Yes</option><option value="no">No</option>
+        </select></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_q_app">100%</b><span>Applicable percentage (SSTB phase-out)</span></div>
+      <div class="kpi"><b id="o_q_p20">$0</b><span>20% of QBI</span></div>
+      <div class="kpi"><b id="o_q_lim">$0</b><span>W-2 wage / UBIA limitation</span></div>
+      <div class="kpi"><b id="o_q_comp">$0</b><span>QBI component after phase-in</span></div>
+      <div class="kpi"><b id="o_q_total">$0</b><span>Total QBI deduction (Form 1040 line 13)</span></div>
+      <div class="kpi"><b id="o_q_saved">$0</b><span>Federal tax saved (estimate)</span></div>
+    </div>
+    <p class="note">Thresholds: $201,750 Single/HoH, $201,775 MFS, $403,500 joint. Phase-in range $75,000 ($150,000 joint). Above the range the deduction cannot exceed the greater of 50% of W-2 wages or 25% of W-2 wages plus 2.5% of UBIA. SSTB deductions phase out to zero by the top of the range. $400 minimum when active QBI is at least $1,000. Educational estimate, not tax advice.</p>
+    <div class="cta">Want every line with the phase-in formula, the SSTB schedule and the sources? <a href="https://payhip.com/b/ovi76" target="_blank" rel="noopener">2026 QBI Deduction Calculator, $12</a> &middot; or all four tax workbooks in one download: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">2026 Tax Pack Bundle, $29</a></div>
+  </div>
+
+  <h2>How to read the numbers</h2>
+  <p class="sub">Same math as the paid workbook's main sheet, run in your browser.</p>
+  <div class="card">
+  <details class="qa"><summary>What is the 2026 QBI threshold?</summary><p>$201,750 for Single and Head of household, $201,775 for married filing separately, and $403,500 for married filing jointly. Below the threshold the deduction is simply 20% of qualified business income (subject to the taxable income limit).</p></details>
+  <details class="qa"><summary>What is the phase-in range in 2026?</summary><p>$75,000 for Single, HoH and MFS, and $150,000 for joint filers (widened by the 2025 tax law). Inside the range the deduction is limited by W-2 wages and UBIA of qualified property, phased in by the excess over the threshold divided by the range.</p></details>
+  <details class="qa"><summary>How do W-2 wages and UBIA cap the deduction?</summary><p>Above the phase-in range the deduction cannot exceed the greater of 50% of W-2 wages paid by the business or 25% of W-2 wages plus 2.5% of the unadjusted basis of qualified property. Inside the range that cap phases in instead of applying all at once.</p></details>
+  <details class="qa"><summary>What happens for a specified service trade or business (SSTB)?</summary><p>An SSTB (law, health, consulting, financial services, brokerage, athletics, performing arts) loses its deduction by the top of the phase-in range: the applicable percentage drops from 100% to 0% as taxable income rises through the range, cutting QBI, W-2 wages and UBIA proportionally.</p></details>
+  </div>
+
+  <h2>Want the full workbook?</h2>
+  <div class="card">
+    <p class="hint">Full workbook with every line, the phase-in formula, the SSTB schedule and the sources. <a href="https://payhip.com/b/ovi76" target="_blank" rel="noopener">2026 QBI Deduction Calculator, $12</a>.
+    On sale 20% off through Dec 31 2026 ($9.60).</p>
+    <p class="hint">Or the 2026 Tax Pack Bundle, all four tax workbooks in one ZIP: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">$29</a>, code TAXSEASON15 takes 15% off ($24.65).</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Vaultline Digital builds spreadsheet calculators for home and small-investor decisions. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" target="_blank" rel="noopener">Free calculators</a> &middot; <a href="https://payhip.com/VaultlineDigital" target="_blank" rel="noopener">Browse the store</a>. Figures are estimates at the inputs you enter, not financial or tax advice.</p>
+</footer>
+<script src="../calc-core.js"></script>
+<script>
+(function(){
+  var C = window.VaultCalc;
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id, d){var v=parseFloat($(id).value); return isFinite(v)?v:d};
+  var money = function(x){return (x<0?'-$':'$') + Math.abs(Math.round(x)).toLocaleString('en-US')};
+  var pct = function(x){return isFinite(x)?x.toFixed(1)+'%':'n/a'};
+  function qbicalc(){
+    var r = C.qbi({
+      status:$('q_status').value, ti:num('q_ti',0), qbi:num('q_qbi',0), w2:num('q_w2',0),
+      ubia:num('q_ubia',0), ncg:num('q_ncg',0), reit:num('q_reit',0),
+      sstb:$('q_sstb').value, mp:$('q_mp').value
+    });
+    $('o_q_app').textContent = Math.round(r.app*100) + '%';
+    $('o_q_p20').textContent = money(0.2 * num('q_qbi',0) * r.app);
+    $('o_q_lim').textContent = money(r.lim);
+    $('o_q_comp').textContent = money(r.comp);
+    $('o_q_total').textContent = money(r.total);
+    $('o_q_saved').textContent = money(r.saved);
+  }
+  ['q_ti','q_qbi','q_w2','q_ubia','q_ncg','q_reit'].forEach(function(id){$(id).addEventListener('input',qbicalc)});
+  $('q_status').addEventListener('change',qbicalc);
+  $('q_sstb').addEventListener('change',qbicalc);
+  $('q_mp').addEventListener('change',qbicalc);
+  qbicalc();
+})();
+</script>
+</body>
+</html>
