@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Payback Calculator: what the 25D credit ending does to your numbers | Vaultline Digital</title>
+<meta name="description" content="Free solar payback calculator. The 30% federal residential credit (IRC 25D) ended for systems installed after Dec 31, 2025, so the default credit is 0. Enter your bill, system size and $/W to see net cost, year-1 savings and payback.">
+<link rel="canonical" href="https://scrapertweeter3-prog.github.io/vaultline-calc/solar-payback/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://scrapertweeter3-prog.github.io/vaultline-calc/solar-payback/#app","name":"Home solar payback calculator","url":"https://scrapertweeter3-prog.github.io/vaultline-calc/solar-payback/","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vaultline Digital calculators","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/"},{"@type":"ListItem","position":2,"name":"Home solar payback","item":"https://scrapertweeter3-prog.github.io/vaultline-calc/solar-payback/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Still worth going solar after the 30% credit expired?","acceptedAnswer":{"@type":"Answer","text":"It depends on net cost vs bill savings. The calculator shows the gross cost, net cost after any state or utility incentive you enter, year-1 savings capped at your billed usage, simple payback and lifetime savings with escalation and degradation."}},{"@type":"Question","name":"What can replace the expired federal credit?","acceptedAnswer":{"@type":"Answer","text":"State and utility incentives only, if you have one: put that dollar amount in the state/local field. Check your state energy office for current programs."}},{"@type":"Question","name":"What production per kW does the model assume?","acceptedAnswer":{"@type":"Answer","text":"1,400 kWh per kW-year, and savings are capped at your billed usage at $0.16/kWh blended. Change the system size or electricity bill to see how sensitive your payback is."}}]}]}</script>
+<style>
+  :root{--ink:#14232b;--muted:#5a6b73;--line:#d6e0e4;--bg:#f6f8f9;--card:#fff;--accent:#1f4e5f;--accent2:#0f8a7c;--warn:#8a4b0f;--warnbg:#fdf3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--accent);color:#fff;padding:28px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  header p{margin:0;color:#cfe3e8;font-size:15px}
+  main{padding:26px 0 60px}
+  h2{font-size:20px;margin:34px 0 4px}
+  h2:first-child{margin-top:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.out{grid-template-columns:1fr}}
+  .kpi{background:#eef4f6;border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;letter-spacing:.2px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.bad b{color:var(--warn)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .cta{margin-top:14px;background:#eef7f5;border:1px solid #bfe0d9;border-radius:8px;padding:12px 14px;font-size:14px}
+  .cta a{color:var(--accent);font-weight:600}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 40px}
+  .pill{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:5px;padding:2px 7px;font-size:12px;margin-left:6px}
+</style>
+<style>
+  .qa{margin:10px 0;border-top:1px solid var(--line);padding-top:10px}
+  .qa summary{cursor:pointer;font-weight:600;font-size:15px}
+  .qa p{font-size:14px;color:#2a3a42}
+  .hint{font-size:14px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Home solar payback</h1>
+  <p>Free browser calculator. Numbers update as you type. Nothing leaves your browser. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" style="color:#cfe3e8">All free calculators</a></p>
+</div></header>
+<main class="wrap">
+<h2>Home solar payback <span class="pill">25D credit expired 12/31/2025</span></h2>
+  <p class="sub">The 30% federal residential credit (IRC 25D) ended for installations after December 31, 2025, so the default credit rate is 0. Enter a state or utility incentive if you have one.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Average monthly electric bill ($)</label><input id="s_bill" type="number" value="180" min="0"></div>
+      <div><label>System size (kW)</label><input id="s_kw" type="number" value="8" min="0" step="0.1"></div>
+      <div><label>Installed cost ($/W)</label><input id="s_cpw" type="number" value="2.85" min="0" step="0.01"></div>
+      <div><label>Federal credit rate (0 to 0.30)</label><input id="s_fed" type="number" value="0" min="0" max="1" step="0.01"></div>
+      <div><label>State / local incentives ($)</label><input id="s_state" type="number" value="0" min="0"></div>
+      <div><label>Utility rate escalation (%/yr)</label><input id="s_esc" type="number" value="3.5" step="0.1"></div>
+      <div><label>Panel degradation (%/yr)</label><input id="s_deg" type="number" value="0.5" step="0.1"></div>
+      <div><label>System lifespan (years)</label><input id="s_life" type="number" value="25" min="1"></div>
+    </div>
+    <div class="out">
+      <div class="kpi"><b id="o_s_gross">$0</b><span>Gross system cost</span></div>
+      <div class="kpi"><b id="o_s_net">$0</b><span>Net cost after incentives</span></div>
+      <div class="kpi"><b id="o_s_sav">$0</b><span>Year-1 bill savings</span></div>
+      <div class="kpi"><b id="o_s_pb">0 y</b><span>Simple payback</span></div>
+      <div class="kpi"><b id="o_s_tot">$0</b><span>Lifetime savings (escalation + degradation)</span></div>
+      <div class="kpi"><b id="o_s_roi">0%</b><span>Return on net cost</span></div>
+    </div>
+    <p class="note">Model: 1,400 kWh per kW-year production, savings capped at your billed usage at $0.16/kWh blended. Educational estimate, not a quote.</p>
+    <div class="cta">Want the full 4-sheet workbook with the 25-year year-by-year schedule? <a href="https://payhip.com/b/rtjuw" target="_blank" rel="noopener">Home Solar Payback Calculator, $12</a></div>
+  </div>
+
+  <h2>How to read the numbers</h2>
+  <p class="sub">Same math as the paid workbook's main sheet, run in your browser.</p>
+  <div class="card">
+  <details class="qa"><summary>Still worth going solar after the 30% credit expired?</summary><p>It depends on net cost vs bill savings. The calculator shows the gross cost, net cost after any state or utility incentive you enter, year-1 savings capped at your billed usage, simple payback and lifetime savings with escalation and degradation.</p></details>
+  <details class="qa"><summary>What can replace the expired federal credit?</summary><p>State and utility incentives only, if you have one: put that dollar amount in the state/local field. Check your state energy office for current programs.</p></details>
+  <details class="qa"><summary>What production per kW does the model assume?</summary><p>1,400 kWh per kW-year, and savings are capped at your billed usage at $0.16/kWh blended. Change the system size or electricity bill to see how sensitive your payback is.</p></details>
+  </div>
+
+  <h2>Want the full workbook?</h2>
+  <div class="card">
+    <p class="hint">Full 4-sheet workbook with the 25-year year-by-year schedule. <a href="https://payhip.com/b/rtjuw" target="_blank" rel="noopener">Home Solar Payback Calculator, $12</a>.
+    On sale 20% off through Dec 31 2026 ($9.60).</p>
+    <p class="hint">Or the 2026 Tax Pack Bundle, all four tax workbooks in one ZIP: <a href="https://payhip.com/b/ZWT4U" target="_blank" rel="noopener">$29</a>, code TAXSEASON15 takes 15% off ($24.65).</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Vaultline Digital builds spreadsheet calculators for home and small-investor decisions. <a href="https://scrapertweeter3-prog.github.io/vaultline-calc/" target="_blank" rel="noopener">Free calculators</a> &middot; <a href="https://payhip.com/VaultlineDigital" target="_blank" rel="noopener">Browse the store</a>. Figures are estimates at the inputs you enter, not financial or tax advice.</p>
+</footer>
+<script src="../calc-core.js"></script>
+<script>
+(function(){
+  var C = window.VaultCalc;
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id, d){var v=parseFloat($(id).value); return isFinite(v)?v:d};
+  var money = function(x){return (x<0?'-$':'$') + Math.abs(Math.round(x)).toLocaleString('en-US')};
+  var pct = function(x){return isFinite(x)?x.toFixed(1)+'%':'n/a'};
+  function solar(){
+    var r = C.solar({
+      bill:num('s_bill',180), kw:num('s_kw',8), cpw:num('s_cpw',2.85), fed:num('s_fed',0),
+      state:num('s_state',0), esc:num('s_esc',3.5)/100, deg:num('s_deg',0.5)/100, life:num('s_life',25)
+    });
+    $('o_s_gross').textContent=money(r.gross);
+    $('o_s_net').textContent=money(r.net);
+    $('o_s_sav').textContent=money(r.sav);
+    $('o_s_pb').textContent = r.pb!==null ? r.pb.toFixed(1)+' y' : 'n/a';
+    $('o_s_tot').textContent=money(r.tot);
+    $('o_s_roi').textContent = r.roi!==null ? pct(r.roi) : 'n/a';
+  }
+  ['s_bill','s_kw','s_cpw','s_fed','s_state','s_esc','s_deg','s_life'].forEach(function(id){$(id).addEventListener('input',solar)});
+  solar();
+})();
+</script>
+</body>
+</html>
