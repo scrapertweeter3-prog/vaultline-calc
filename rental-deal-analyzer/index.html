@@ -138,5 +138,25 @@
   rental();
 })();
 </script>
+<script>
+(function(){
+  try {
+    var q = new URLSearchParams(location.search);
+    var ref = (q.get('ref')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
+    var base = 'https://abacus.jasoncameron.dev/hit/vaultline-calc-v2/';
+    var ping = function(k){ var i=new Image(); i.src = base + k + '?t=' + Date.now(); };
+    ping('visit-rental-deal-analyzer');
+    if (ref.length >= 3) ping('ref-' + ref);
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="payhip.com/b/"]') : null;
+      if (!a) return;
+      var m = a.href.match(/payhip\.com\/b\/([A-Za-z0-9]+)/);
+      if (!m) return;
+      ping('click-' + m[1].toLowerCase());
+      if (ref.length >= 3) ping('refclick-' + ref);
+    }, true);
+  } catch (err) {}
+})();
+</script>
 </body>
 </html>
